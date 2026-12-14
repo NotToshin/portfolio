@@ -1,41 +1,33 @@
-export const sites = [
-  {
-    slug: "pacific-academy",
-    name: "Pacific Academy",
-    image: "academy.jpg",
-    category: "Education · WordPress redesign",
-    url: "https://pacificacademyjp.com/",
-    copy: "Students need to find course information quickly. Staff need to keep it current. I redesigned Pacific Academy’s WordPress site around those two tasks, simplified content updates and strengthened site security.",
-  },
-  {
-    slug: "mars-constech",
-    name: "Mars Constech LTD",
-    image: "mars.jpg",
-    category: "Real estate · Website development",
-    url: "https://marsconstech.com/",
-    copy: "I built a website from the ground up for a land development company. It brings properties and development projects together so prospective buyers can explore the company’s work.",
-  },
-  {
-    slug: "pacific-constech",
-    name: "Pacific Constech LTD",
-    image: "",
-    category: "Real estate · Corporate website",
-    url: "https://pacificconstech.com/",
-    copy: "I designed and built a corporate site for Pacific Constech. The navigation connects the company’s building projects with its property listings, giving visitors a direct path from the brand to individual developments.",
-  },
-];
-export const projects = [
-  {
-    slug: "oikko",
-    name: "OIKKO",
-    category: "Collective savings · Public website",
-    image: "Home-hero.png",
-  },
-  {
-    slug: "pixel-toshin",
-    name: "Pixel Toshin",
-    category: "Interactive companion · Phaser",
-    image: "",
-  },
-  ...sites,
-];
+import catalog from "../../public/projects/catalog.json";
+
+export type Project = {
+  slug: string;
+  name: string;
+  category: string;
+  image: string;
+  alt?: string;
+  url?: string;
+  copy?: string;
+  stack?: string;
+  year?: string;
+  outcome?: string;
+  role?: string;
+  updated?: string;
+};
+export const projects: Project[] = catalog;
+export const sites = projects.filter(
+  (p) => !["oikko", "pixel-toshin"].includes(p.slug),
+);
+const slugs = new Set<string>();
+for (const p of projects) {
+  if (
+    !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug) ||
+    slugs.has(p.slug) ||
+    !p.name.trim() ||
+    !p.category.trim() ||
+    (p.image && !/^[\w-]+\.(webp|jpg|png)$/i.test(p.image)) ||
+    (p.url && new URL(p.url).protocol !== "https:")
+  )
+    throw new Error("Invalid project: " + p.slug);
+  slugs.add(p.slug);
+}

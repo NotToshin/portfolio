@@ -25,3 +25,7 @@ Each transparent PNG is 768 × 1536 pixels. Six 128 × 128 frames run left to ri
 - excludes lists incompatible IDs. The newest selection wins. fallback points to an item in the same category for unsupported animations or failed loads. Required slots also have defaults.
 - masks maps a target category to [x,y,width,height] cleared from every frame before compositing. See cap/item.json.
 - Validation checks the declared anchor, sheet layout, alpha, edge clipping, filenames, IDs and references. Check artistic alignment in preview mode. Software cannot infer whether a cuff sits on the intended wrist.
+
+## Project publishing
+
+Open /studio to edit the Work catalog. See [Studio instructions](studio-src/README.md) for draft storage, publication, and rebuilding the bundled assets. The live catalog is public/projects/catalog.json. The application generates project detail pages during the Next.js build.

@@ -11,7 +11,8 @@ async function findSite({ params }: Props) {
   return sites.find((p) => p.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
-  return { title: (await findSite(props)).name };
+  const p = await findSite(props);
+  return { title: p.name, description: p.copy?.slice(0, 160) };
 }
 export default async function Project(props: Props) {
   const p = await findSite(props);
@@ -19,28 +20,58 @@ export default async function Project(props: Props) {
     <Chapter label={p.category} title={p.name} next={["/work", "All work"]}>
       <div className="split">
         <div>
-          <p className="bodycopy">{p.copy}</p>
-          <a
-            className="pill"
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit website <ArrowUpRight size={18} />
-          </a>
+          <p className="bodycopy whitespace-pre-line break-words">{p.copy}</p>
+          {p.url && (
+            <a
+              className="pill"
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit website <ArrowUpRight size={18} />
+            </a>
+          )}
         </div>
-        <div className={"art-panel " + p.slug}>
+        <div
+          className={
+            "art-panel " +
+            (["pacific-academy", "mars-constech", "pacific-constech"].includes(
+              p.slug,
+            )
+              ? p.slug
+              : "custom-project")
+          }
+        >
           {p.image ? (
-            <img src={"/projects/" + p.image} alt={p.name + " website"} />
+            <img
+              src={"/projects/" + p.image}
+              alt={p.alt || p.name + " website"}
+            />
           ) : (
-            <span className="wordmark">
-              Pacific
-              <br />
-              Constech
-            </span>
+            <span className="wordmark">{p.name}</span>
           )}
         </div>
       </div>
+      {(p.role || p.year || p.stack || p.outcome) && (
+        <dl className="mt-12">
+          {[
+            ["Role", p.role],
+            ["Year", p.year],
+            ["Technology", p.stack],
+            ["Outcome", p.outcome],
+          ].map(
+            ([name, value]) =>
+              value && (
+                <div className="row" key={name}>
+                  <dt className="mono">{name}</dt>
+                  <dd className="bodycopy whitespace-pre-line break-words">
+                    {value}
+                  </dd>
+                </div>
+              ),
+          )}
+        </dl>
+      )}
       {p.slug === "pacific-academy" && (
         <img
           className="mt-14 rounded-xl mx-auto"

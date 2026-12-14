@@ -14,17 +14,26 @@ export default function Work() {
       <div className="grid md:grid-cols-2 gap-x-8 gap-y-12">
         {projects.map((p) => (
           <Link key={p.slug} className="project-card" href={"/work/" + p.slug}>
-            <div className={"art-panel " + p.slug}>
+            <div
+              className={
+                "art-panel " +
+                ([
+                  "oikko",
+                  "pixel-toshin",
+                  "pacific-academy",
+                  "mars-constech",
+                  "pacific-constech",
+                ].includes(p.slug)
+                  ? p.slug
+                  : "custom-project")
+              }
+            >
               {p.image ? (
                 <img src={"/projects/" + p.image} alt="" />
               ) : p.slug === "pixel-toshin" ? (
                 <span className="sprite" />
               ) : (
-                <span className="wordmark">
-                  Pacific
-                  <br />
-                  Constech
-                </span>
+                <span className="wordmark">{p.name}</span>
               )}
             </div>
             <Heading

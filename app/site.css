@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../studio-src";
+@source not "../public/studio-assets";
 :root {
   --bg: #fbfaf7;
   --fg: #17171b;
@@ -799,4 +801,29 @@ button {
   .pointer {
     display: none !important;
   }
+}
+.custom-project {
+  background: linear-gradient(132deg, #c5c2fb, #f4dece);
+}
+.custom-project .wordmark,
+.pacific-constech .wordmark {
+  font-size: clamp(25px, 3.8vw, 65px);
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 5%;
+}
+.custom-project .wordmark {
+  color: #302953;
+}
+.custom-project img {
+  position: absolute;
+  inset: 5%;
+  height: 90%;
+}
+.inner .heading .inline-block.whitespace-nowrap {
+  max-width: 100%;
+  white-space: normal;
+}
+.inner .split > * {
+  min-width: 0;
 }
