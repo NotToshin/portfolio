@@ -1,3 +1,4 @@
+import ScrollReveal from "../../components/ScrollReveal";
 import Heading from "../../components/Heading";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -10,7 +11,7 @@ export default function About() {
       title="Hello, I’m Toshin."
       next={["/experience", "Experience"]}
     >
-      <div className="split">
+      <ScrollReveal>
         <div className="art-panel portrait">
           <img
             className="pixel"
@@ -32,7 +33,7 @@ export default function About() {
             My skills <ArrowRight size={18} />
           </Link>
         </div>
-      </div>
+      </ScrollReveal>
     </Chapter>
   );
 }
