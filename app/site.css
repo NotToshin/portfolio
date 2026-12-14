@@ -225,33 +225,34 @@ button {
 .clock span {
   margin-left: 14px;
 }
-.intro h1,
-.title {
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.065em;
-}
 .intro h1 {
   font-size: min(10.15vw, 15.2svh);
   margin: clamp(13px, 2.6svh, 29px) 0 clamp(20px, 2.9svh, 33px);
 }
-.intro h1 span {
-  display: inline-block;
-  animation: reveal 0.57s cubic-bezier(0.21, 0.77, 0.23, 1) backwards;
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .glyph {
+    animation: resolve-letter 0.68s cubic-bezier(0.19, 0.78, 0.27, 1) backwards;
+  }
+  .heading[data-waiting] .glyph,
+  [data-launch] .glyph {
+    animation-play-state: paused;
+  }
 }
-.intro h1 span + span {
-  animation-delay: 0.065s;
-}
-@keyframes reveal {
+@keyframes resolve-letter {
   from {
-    transform: translateY(17%);
     opacity: 0;
-    clip-path: inset(0 0 100%);
+    transform: translateY(0.55em) rotate(3deg);
+    filter: blur(0.12em);
+  }
+  62% {
+    opacity: 1;
+    filter: blur(0.012em);
   }
   to {
-    transform: none;
+    transform: translateY(0);
     opacity: 1;
-    clip-path: inset(0);
+    filter: blur(0);
   }
 }
 .intro p {
@@ -485,7 +486,7 @@ button {
     line-height: 0.94;
     margin: 15px 0 23px;
   }
-  .intro h1 span {
+  .intro h1 .phrase {
     display: block;
   }
   .intro p {
@@ -527,14 +528,7 @@ button {
   color: var(--accent);
 }
 .title {
-  font-size: clamp(44px, 6.6vw, 110px);
   margin: 18px 0 clamp(38px, 6vw, 88px);
-}
-.inner h2 {
-  font-weight: 600;
-  font-size: clamp(23px, 2.35vw, 40px);
-  letter-spacing: -0.045em;
-  line-height: 1.18;
 }
 .inner p,
 .bodycopy,

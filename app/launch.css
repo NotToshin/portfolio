@@ -1,0 +1,209 @@
+.launch {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-launch] .launch {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+      ellipse at 50% 56%,
+      #343162 0%,
+      #191831 40%,
+      #0e0e1c 82%
+    );
+    color: #fff;
+    overflow: hidden;
+    touch-action: none;
+  }
+  [data-launch] .pointer {
+    visibility: hidden;
+  }
+  .stardust {
+    position: absolute;
+    inset: -15% 0;
+    animation: drift 2.2s linear infinite;
+  }
+  .stardust i {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #efeaff;
+    animation: gleam 1.2s ease-in-out infinite alternate;
+  }
+  .stardust i:nth-child(5n) {
+    box-shadow:
+      0 -2px #bea2ff,
+      0 2px #bea2ff,
+      -2px 0 #bea2ff,
+      2px 0 #bea2ff;
+  }
+  .stardust i:nth-child(7n) {
+    width: 3px;
+    height: 3px;
+    background: #ffc7a8;
+  }
+  .pilot {
+    position: relative;
+    width: clamp(138px, 26svh, 220px);
+    aspect-ratio: 1;
+    animation: float-in 0.8s ease-in-out infinite alternate;
+    top: -4svh;
+  }
+  .shell-piece,
+  .capsule,
+  .helmet {
+    position: absolute;
+    inset: 0;
+  }
+  .helmet,
+  .shell-piece {
+    background: url("/classic.png") center/100% no-repeat;
+    image-rendering: pixelated;
+  }
+  /* Both layers share the original 128px sprite. The collar starts at row 69. */
+  .helmet {
+    clip-path: inset(0 0 46.09375% 0);
+  }
+  .shell-piece {
+    clip-path: inset(53.90625% 0 0 0);
+    transform-origin: 50% 75%;
+  }
+  .exhaust {
+    position: absolute;
+    top: 52%;
+    left: 35%;
+    width: 30%;
+    transform-origin: 50% 0;
+    opacity: 0;
+    filter: drop-shadow(0 3px 12px #ff763d99);
+  }
+  .launch-label {
+    position: absolute;
+    top: calc(46% + clamp(95px, 17svh, 144px));
+    font:
+      550 11px "Inter Variable",
+      sans-serif;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #e9e3ff;
+  }
+  .launch-label span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 12px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ffc399 0 6px,
+      transparent 6px 9px
+    );
+    animation: fuel 0.85s steps(9) infinite;
+  }
+  .launch-skip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    right: 5vw;
+    bottom: 5vh;
+    font-size: 14px;
+    color: #d9d6ef;
+    padding: 12px;
+  }
+  [data-launch="fly"] .launch {
+    animation: lift-veil 0.23s 0.73s ease-in both;
+  }
+  [data-launch="fly"] .launch-label {
+    opacity: 0;
+  }
+  [data-launch="fly"] .pilot {
+    animation-play-state: paused;
+  }
+  [data-launch="fly"] .shell-piece {
+    animation: jettison 0.8s ease-in both;
+  }
+  [data-launch="fly"] .capsule {
+    animation: liftoff 0.78s cubic-bezier(0.54, 0, 0.84, 0.29) forwards;
+  }
+  [data-launch="fly"] .exhaust {
+    animation:
+      ignite 0.18s 0.08s ease-out both,
+      burn 0.11s 0.26s steps(2) alternate infinite;
+  }
+  [data-launch="fly"] .stardust {
+    animation: rush 0.84s ease-in forwards;
+  }
+  @keyframes gleam {
+    from {
+      scale: 0.5;
+    }
+    to {
+      scale: 1.35;
+    }
+  }
+  @keyframes drift {
+    from {
+      translate: 0 -5%;
+    }
+    to {
+      translate: 0 5%;
+    }
+  }
+  @keyframes float-in {
+    from {
+      translate: 0 8px;
+    }
+    to {
+      translate: 0 -13px;
+    }
+  }
+  @keyframes fuel {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes liftoff {
+    to {
+      transform: translateY(-95svh);
+    }
+  }
+  @keyframes jettison {
+    to {
+      transform: translate(-20vw, 80svh) rotate(-158deg);
+    }
+  }
+  @keyframes ignite {
+    from {
+      opacity: 0;
+      scale: 0.45 0;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes burn {
+    from {
+      transform: scale(0.9, 0.81);
+    }
+    to {
+      transform: scale(1.1, 1.25);
+    }
+  }
+  @keyframes rush {
+    to {
+      transform: translateY(50%) scaleY(2.5);
+    }
+  }
+  @keyframes lift-veil {
+    to {
+      opacity: 0;
+    }
+  }
+}

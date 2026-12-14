@@ -1,3 +1,4 @@
+import Heading from "./Heading";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 export default function Chapter({
@@ -14,7 +15,9 @@ export default function Chapter({
   return (
     <main className="wrap inner">
       <div className="mono kicker">{label}</div>
-      <h1 className="title">{title}</h1>
+      <Heading as="h1" className="title">
+        {title}
+      </Heading>
       {children}
       <footer className="trail">
         <Link href="/">Back home</Link>

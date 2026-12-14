@@ -1,4 +1,5 @@
 "use client";
+import Heading from "../../../components/Heading";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -50,7 +51,9 @@ export default function Tour() {
             01 / OIKKO &nbsp; + &nbsp; Public website
           </div>
           <div aria-live="polite" key={name} className="route">
-            <h1 className="title">{step ? name : "OIKKO"}</h1>
+            <Heading as="h1" className="title">
+              {step ? name : "OIKKO"}
+            </Heading>
             <p className="bodycopy">{copy}</p>
           </div>
           <a

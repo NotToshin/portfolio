@@ -1,4 +1,5 @@
 "use client";
+import Heading from "../components/Heading";
 import { useContext } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -25,9 +26,7 @@ export default function Home() {
           <i />
           Dhaka, BD <span>{time || "--:--"}</span>
         </button>
-        <h1>
-          <span>Toshin</span> <span>B. Azad</span>
-        </h1>
+        <Heading as="h1">{"Toshin\nB. Azad"}</Heading>
         <p>Software Developer &amp; Entrepreneur</p>
         <Link className="pill" href="/work">
           View my work <ArrowDown size={18} />

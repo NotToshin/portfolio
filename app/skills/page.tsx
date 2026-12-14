@@ -1,3 +1,4 @@
+import Heading from "../../components/Heading";
 import Chapter from "../../components/Chapter";
 export const metadata = { title: "Skills & training" };
 const skills = [
@@ -28,7 +29,7 @@ export default function Skills() {
     >
       {skills.map(([name, list]) => (
         <div className="row" key={name}>
-          <h2>{name}</h2>
+          <Heading>{name}</Heading>
           <p>{list}</p>
         </div>
       ))}

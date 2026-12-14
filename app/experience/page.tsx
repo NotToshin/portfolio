@@ -1,3 +1,4 @@
+import Heading from "../../components/Heading";
 import Chapter from "../../components/Chapter";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -21,7 +22,7 @@ export default function Experience() {
       {roles.map(([when, role, company]) => (
         <div className="row job" key={when}>
           <div className="mono">{when}</div>
-          <h2>{role}</h2>
+          <Heading>{role}</Heading>
           <p>{company}</p>
         </div>
       ))}

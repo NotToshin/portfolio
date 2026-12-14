@@ -1,5 +1,6 @@
+import Heading from "../../components/Heading";
 import Chapter from "../../components/Chapter";
-import Link from "next/link";
+
 import { Download, ArrowUpRight } from "lucide-react";
 export const metadata = { title: "Résumé" };
 export default function Resume() {
@@ -13,11 +14,9 @@ export default function Resume() {
         Download résumé <Download size={18} />
       </a>
       <div className="row">
-        <h2>
-          <Link href="/experience">
-            Work history <ArrowUpRight />
-          </Link>
-        </h2>
+        <Heading href="/experience" icon={<ArrowUpRight />}>
+          Work history
+        </Heading>
         <p>
           Software Team Lead · DIGIWIZ
           <br />
@@ -27,7 +26,7 @@ export default function Resume() {
         </p>
       </div>
       <div className="row">
-        <h2>Education</h2>
+        <Heading>Education</Heading>
         <p>
           HSC · Mirpur College
           <br />
@@ -35,11 +34,9 @@ export default function Resume() {
         </p>
       </div>
       <div className="row">
-        <h2>
-          <Link href="/skills">
-            Skills <ArrowUpRight />
-          </Link>
-        </h2>
+        <Heading href="/skills" icon={<ArrowUpRight />}>
+          Skills
+        </Heading>
         <p>
           MERN stack, Next.js, TypeScript, Docker, WordPress, GitHub, Figma and
           Postman

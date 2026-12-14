@@ -1,3 +1,4 @@
+import Heading from "../../components/Heading";
 import ContactButton from "./ContactButton";
 export const metadata = { title: "Contact" };
 export default function Contact() {
@@ -10,7 +11,9 @@ export default function Contact() {
         height="154"
         src="/people/happy.png"
       />
-      <h1 className="title">Let’s talk.</h1>
+      <Heading as="h1" className="title">
+        Let’s talk.
+      </Heading>
       <p className="bodycopy">Have a project or a role in mind?</p>
       <ContactButton />
     </main>

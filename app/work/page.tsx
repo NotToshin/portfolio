@@ -1,3 +1,4 @@
+import Heading from "../../components/Heading";
 import Chapter from "../../components/Chapter";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -26,10 +27,12 @@ export default function Work() {
                 </span>
               )}
             </div>
-            <h2 className="flex items-center justify-between">
+            <Heading
+              className="flex items-center justify-between"
+              icon={<ArrowUpRight />}
+            >
               {p.name}
-              <ArrowUpRight />
-            </h2>
+            </Heading>
             <p>{p.category}</p>
           </Link>
         ))}

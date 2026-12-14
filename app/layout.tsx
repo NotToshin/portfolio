@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./site.css";
+import "./launch.css";
 import Shell from "../components/Shell";
 export const metadata: Metadata = {
   title: {
@@ -10,7 +11,16 @@ export const metadata: Metadata = {
   description:
     "Software Team Lead at DIGIWIZ in Dhaka, Bangladesh. Explore OIKKO, Pixel Toshin and selected web projects.",
 };
-const themeScript = `try{var h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Dhaka'}).format(new Date());document.documentElement.dataset.theme=h<6||h>=18?'night':'day'}catch{}`;
+const themeScript = `try{var h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Dhaka'}).format(new Date());document.documentElement.dataset.theme=h<6||h>=18?'night':'day'}catch{}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.documentElement.dataset.launch='hover';
+ setTimeout(function(){
+ if(document.documentElement.dataset.launch){
+ delete document.documentElement.dataset.launch;
+ window.dispatchEvent(new Event('portfolio-ready'));
+ }
+ },5500);
+}`;
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>

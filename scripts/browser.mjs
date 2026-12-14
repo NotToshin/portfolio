@@ -20,6 +20,7 @@ try {
     await p.screenshot({ path: "/tmp/" + name + ".png" });
   };
   await p.goto("/");
+  await p.waitForSelector(".launch", { state: "hidden" });
   await p.waitForFunction(
     () => document.querySelector(".clock span").innerText !== "--:--",
   );
@@ -55,7 +56,7 @@ try {
   await shot("tour");
   await p.locator(".hamburger").click();
   await p.locator('#navigation a[href="/experience"]').click();
-  await p.getByText("Software Team Lead").waitFor();
+  await p.getByRole("heading", { name: "Software Team Lead" }).waitFor();
   await p.locator(".contact-pill").click();
   await p.locator("main [data-contact]").waitFor();
   await p.locator("main [data-contact]").hover();
@@ -106,4 +107,5 @@ try {
 } finally {
   await browser.close();
 }
+await import("./launch.mjs");
 await import("./game.mjs");

@@ -1,4 +1,5 @@
 "use client";
+import Launch from "./Launch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useState, useEffect, useRef } from "react";
@@ -85,7 +86,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     document.addEventListener("pointermove", move);
     document.documentElement.addEventListener("pointerleave", hide);
     document.addEventListener("click", react, true);
-    if (!reduced())
+    function enter() {
+      if (reduced()) return;
       gsap.fromTo(
         ".topbar > *",
         { y: -12, opacity: 0 },
@@ -98,7 +100,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           clearProps: "transform,opacity",
         },
       );
+    }
+    if (document.documentElement.dataset.launch)
+      window.addEventListener("portfolio-ready", enter, { once: true });
+    else enter();
     return () => {
+      window.removeEventListener("portfolio-ready", enter);
       clearInterval(timer);
       clearTimeout(reset);
       window.removeEventListener("keydown", close);
@@ -112,6 +119,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }, [path]);
   return (
     <Theme.Provider value={{ night, time, toggle }}>
+      <Launch />
       <a href="#content" className="skip">
         Skip to content
       </a>

@@ -1,3 +1,4 @@
+import Heading from "../../components/Heading";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Chapter from "../../components/Chapter";
@@ -18,7 +19,7 @@ export default function About() {
           />
         </div>
         <div>
-          <h2>From Dhaka, Bangladesh.</h2>
+          <Heading>From Dhaka, Bangladesh.</Heading>
           <p className="bodycopy">
             I started in HR and administration, moved into project management
             and now work as Software Team Lead at DIGIWIZ.
