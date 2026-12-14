@@ -1,0 +1,44 @@
+{
+  "id": "coat",
+  "name": "Jacket",
+  "category": "outerwear",
+  "order": 24,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "brown",
+      "hex": "#aa6c46",
+      "right": "brown.png",
+      "thumbnail": "brown-thumb.png"
+    },
+    {
+      "name": "black",
+      "hex": "#272433",
+      "right": "black.png",
+      "thumbnail": "black-thumb.png"
+    },
+    {
+      "name": "green",
+      "hex": "#62ba88",
+      "right": "green.png",
+      "thumbnail": "green-thumb.png"
+    }
+  ]
+}

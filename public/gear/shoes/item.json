@@ -1,0 +1,44 @@
+{
+  "id": "shoes",
+  "name": "Sneakers",
+  "category": "footwear",
+  "order": 17,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "white",
+      "hex": "#fff6e3",
+      "right": "white.png",
+      "thumbnail": "white-thumb.png"
+    },
+    {
+      "name": "red",
+      "hex": "#f46754",
+      "right": "red.png",
+      "thumbnail": "red-thumb.png"
+    },
+    {
+      "name": "black",
+      "hex": "#272433",
+      "right": "black.png",
+      "thumbnail": "black-thumb.png"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "stripe",
+  "name": "Stripes",
+  "category": "tops",
+  "order": 20,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "red",
+      "hex": "#f46754",
+      "right": "red.png",
+      "thumbnail": "red-thumb.png"
+    },
+    {
+      "name": "blue",
+      "hex": "#89c9ff",
+      "right": "blue.png",
+      "thumbnail": "blue-thumb.png"
+    },
+    {
+      "name": "black",
+      "hex": "#272433",
+      "right": "black.png",
+      "thumbnail": "black-thumb.png"
+    }
+  ]
+}

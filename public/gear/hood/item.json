@@ -1,0 +1,47 @@
+{
+  "id": "hood",
+  "name": "Hoodie",
+  "category": "tops",
+  "order": 20,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "purple",
+      "hex": "#a68cf7",
+      "right": "purple.png",
+      "thumbnail": "purple-thumb.png"
+    },
+    {
+      "name": "red",
+      "hex": "#f46754",
+      "right": "red.png",
+      "thumbnail": "red-thumb.png"
+    },
+    {
+      "name": "green",
+      "hex": "#62ba88",
+      "right": "green.png",
+      "thumbnail": "green-thumb.png"
+    }
+  ],
+  "excludes": [
+    "coat"
+  ]
+}

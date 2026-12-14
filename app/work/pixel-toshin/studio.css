@@ -1,0 +1,657 @@
+@import "@fontsource/jersey-10/latin-400.css";
+body:has(.studio .full) {
+  overflow: hidden;
+}
+.studio {
+  color-scheme: light;
+  & {
+    --ink: #30283d;
+    --paper: #fffdf5;
+    --lilac: #c2a6ff;
+    --pixel: "Jersey 10", monospace;
+  }
+  & {
+    color: var(--ink);
+    background: #fff6df radial-gradient(#ebdcbc 0.9px, transparent 1px) 0 0/16px
+      16px;
+    font:
+      800 16px "Inter Variable",
+      sans-serif;
+  }
+  main {
+    width: min(1152px, 92%);
+    margin: auto;
+    padding-bottom: 48px;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  button:focus-visible {
+    outline: 3px solid #7f52e3;
+    outline-offset: 2px;
+  }
+  svg {
+    stroke-width: 2.4;
+  }
+  canvas,
+  img,
+  .stage {
+    image-rendering: pixelated;
+  }
+  header {
+    height: 98px;
+  }
+  h1,
+  h2,
+  .controls button,
+  .status,
+  .bubble {
+    font: 400 26px/1 var(--pixel);
+  }
+  h1 {
+    font-size: 54px;
+    gap: 12px;
+    text-shadow: 0 3px #d7c1ef;
+    letter-spacing: -0.6px;
+  }
+  h1 canvas {
+    width: 56px;
+  }
+  h2 {
+    font-size: 40px;
+    gap: 10px;
+  }
+  h2 svg {
+    width: 40px;
+    transform: translateY(2px);
+  }
+  .square,
+  .btn,
+  .panel,
+  .status,
+  .controls button:not(.follow) {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 0 3px var(--ink);
+  }
+  .square,
+  .btn,
+  .controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 42px;
+  }
+  .square {
+    width: 44px;
+  }
+  .square svg {
+    width: 22px;
+  }
+  .btn {
+    padding: 0 17px;
+    font-size: 16px;
+  }
+  .btn svg {
+    width: 19px;
+  }
+  .purple {
+    background: var(--lilac);
+  }
+  .square:hover,
+  .btn:hover,
+  .controls button:not(:disabled):not(.follow):hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+  }
+  .square:active,
+  .btn:not(.restore):active,
+  .controls button:not(:disabled):not(.follow):active {
+    translate: 0 3px;
+    box-shadow: none;
+  }
+  .panel {
+    border-width: 3px;
+    border-radius: 18px;
+    box-shadow: 0 5px var(--ink);
+    overflow: hidden;
+  }
+  .stage {
+    height: clamp(335px, 32vw, 409px);
+    background: url(/meadow.png) center/100% 100%;
+    position: relative;
+    isolation: isolate;
+    cursor: crosshair;
+    user-select: none;
+    overflow: hidden;
+  }
+  .status,
+  .fullscreen {
+    position: absolute;
+    top: 18px;
+    z-index: 3;
+  }
+  .status {
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 14px;
+    border-radius: 24px;
+    font-size: 23px;
+    box-shadow: 0 2px var(--ink);
+    pointer-events: none;
+  }
+  .status i {
+    background: #74db77;
+    border: 2px solid var(--ink);
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+  }
+  .fullscreen {
+    right: 18px;
+    width: 39px;
+    height: 37px;
+  }
+  .fullscreen svg {
+    width: 19px;
+  }
+  .full {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .full .stage {
+    flex: 1;
+  }
+  .restore {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+  .actor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: grab;
+    touch-action: none;
+    clip-path: inset(0 18% 0 18%);
+    background: none;
+  }
+  .actor:active {
+    cursor: grabbing;
+  }
+  .actor canvas,
+  .actor div {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .shadow-foot {
+    position: absolute;
+    translate: -50% -45%;
+    height: 15px;
+    background: #33491f;
+    clip-path: polygon(
+      0 33%,
+      12% 33%,
+      12% 15%,
+      27% 15%,
+      27% 0,
+      73% 0,
+      73% 15%,
+      88% 15%,
+      88% 33%,
+      100% 33%,
+      100% 72%,
+      87% 72%,
+      87% 88%,
+      70% 88%,
+      70% 100%,
+      30% 100%,
+      30% 88%,
+      13% 88%,
+      13% 72%,
+      0 72%
+    );
+  }
+  .rock {
+    position: absolute;
+    left: 18%;
+    bottom: 14%;
+    width: 36px;
+    height: 21px;
+    background: linear-gradient(
+      150deg,
+      #f0e6d3 30%,
+      #a49998 30% 60%,
+      #776b73 60%
+    );
+    clip-path: polygon(
+      0 100%,
+      0 50%,
+      15% 50%,
+      15% 25%,
+      30% 25%,
+      30% 0,
+      70% 0,
+      70% 25%,
+      85% 25%,
+      85% 50%,
+      100% 50%,
+      100% 100%
+    );
+  }
+  .bubble {
+    position: absolute;
+    pointer-events: none;
+    translate: -50% -100%;
+    white-space: nowrap;
+    background: white;
+    padding: 9px 15px;
+    border: 3px solid;
+    border-radius: 10px;
+    box-shadow: 0 3px #30283d44;
+    transform-origin: bottom center;
+  }
+  .bubble:after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: solid var(--ink);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+  .heart {
+    display: inline-block;
+    width: 20px;
+    height: 18px;
+    background: #ff5062;
+    vertical-align: -1px;
+    margin-left: 9px;
+    clip-path: polygon(
+      0 15%,
+      15% 15%,
+      15% 0,
+      40% 0,
+      40% 15%,
+      60% 15%,
+      60% 0,
+      85% 0,
+      85% 15%,
+      100% 15%,
+      100% 55%,
+      85% 55%,
+      85% 70%,
+      70% 70%,
+      70% 85%,
+      60% 85%,
+      60% 100%,
+      40% 100%,
+      40% 85%,
+      30% 85%,
+      30% 70%,
+      15% 70%,
+      15% 55%,
+      0 55%
+    );
+  }
+  .controls {
+    border-top: 3px solid;
+    display: flex;
+    align-items: center;
+    padding: 18px 24px 21px;
+    gap: 14px;
+    background: #fff9eb;
+  }
+  .controls button:not(.follow) {
+    flex: 1;
+    height: 50px;
+    background: #fffef9;
+    box-shadow:
+      inset 0 -4px #ece1d0,
+      0 3px var(--ink);
+  }
+  .controls button svg:not(.lucide) {
+    width: 31px;
+  }
+  .controls .follow {
+    font: 800 17px Nunito;
+    border-left: 2px solid #dfd5c6;
+    margin-left: 10px;
+    padding-left: 24px;
+  }
+  .toggle {
+    width: 46px;
+    height: 26px;
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    background: #d7d2cd;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+  }
+  .toggle i {
+    width: 18px;
+    height: 18px;
+    border-radius: 100%;
+    border: 2px solid var(--ink);
+    background: white;
+  }
+  .toggle.on {
+    background: #92e594;
+    justify-content: flex-end;
+  }
+  .wardrobe {
+    margin-top: 30px;
+    padding: 24px 27px 30px;
+  }
+  nav {
+    display: flex;
+    gap: 24px;
+    overflow: auto;
+    border-bottom: 2px solid #e2dace;
+    margin: 18px 0 20px;
+    scrollbar-width: thin;
+    scrollbar-color: #dfd4ea transparent;
+  }
+  nav button {
+    padding: 8px 2px 11px;
+    border-bottom: 4px solid transparent;
+    color: #6a6272;
+    white-space: nowrap;
+    font-size: 16px;
+  }
+  nav button:hover,
+  nav button[aria-pressed="true"] {
+    color: #7146c6;
+    border-color: #9867ed;
+  }
+  .card {
+    position: relative;
+    border: 2px solid #d9d1c8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: 6px;
+    background: #faf6ef;
+    width: 100%;
+    height: 160px;
+    padding: 10px;
+  }
+  .card:hover {
+    border-color: #9d8bb8;
+  }
+  .card[aria-pressed="true"] {
+    background: #efe7ff;
+    border-color: #854fe3;
+    box-shadow: inset 0 0 0 1px #854fe3;
+  }
+  .card svg:last-child {
+    display: none;
+  }
+  .card[aria-pressed="true"] svg:last-child {
+    display: block;
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    background: #8756dc;
+    stroke: white;
+    stroke-width: 3.5;
+    padding: 3px;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+  }
+  .card canvas {
+    width: 112px;
+  }
+  .card img {
+    object-fit: contain;
+    width: 70px;
+    height: 90px;
+    margin-bottom: 12px;
+  }
+  .card strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .colors button {
+    width: 25px;
+    height: 25px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .colors button[aria-pressed="true"] {
+    outline: 2px solid #9155e9;
+    outline-offset: 2px;
+  }
+  dialog.panel {
+    margin: auto;
+    width: min(92%, 410px);
+    padding: 25px;
+    color: inherit;
+    overflow: auto;
+  }
+  dialog::backdrop {
+    background: #221f365e;
+  }
+  input {
+    accent-color: #8355d6;
+  }
+  @media (max-width: 1050px) {
+    .controls {
+      padding: 15px 12px 18px;
+      gap: 8px;
+    }
+    .controls .follow {
+      padding-left: 10px;
+      margin: 0;
+      font-size: 15px;
+    }
+    .follow svg {
+      display: none;
+    }
+    .controls button {
+      gap: 4px;
+      font-size: 22px;
+    }
+    .controls button svg:not(.lucide) {
+      width: 25px;
+    }
+  }
+  @media (max-width: 800px) {
+    header {
+      height: 77px;
+    }
+    h1 {
+      font-size: 38px;
+      gap: 6px;
+    }
+    h1 canvas {
+      width: 40px;
+    }
+    .square {
+      width: 36px;
+      height: 35px;
+    }
+    .square svg {
+      width: 19px;
+    }
+    header div,
+    .wardrobe div.flex {
+      gap: 7px;
+    }
+    .stage {
+      background-size: auto 100%;
+      height: 330px;
+    }
+    .controls {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+    .controls button:not(.follow) {
+      height: 61px;
+      flex-direction: column;
+      font-size: 20px;
+      gap: 0;
+      padding-bottom: 2px;
+    }
+    .controls .follow {
+      width: 100%;
+      border: 0;
+      height: 35px;
+      gap: 9px;
+    }
+    .follow svg {
+      display: block;
+    }
+    .wardrobe {
+      padding: 16px 12px;
+      margin-top: 22px;
+    }
+    h2 {
+      font-size: 32px;
+      gap: 6px;
+    }
+    h2 svg {
+      width: 32px;
+    }
+    .wardrobe .btn {
+      padding: 0 9px;
+      height: 36px;
+    }
+    nav {
+      margin: 13px 0;
+      gap: 18px;
+    }
+    .card {
+      height: 132px;
+      font-size: 14px;
+      padding: 7px;
+    }
+    .card canvas {
+      width: 90px;
+      max-width: 120%;
+    }
+    .card img {
+      height: 75px;
+    }
+    .card[aria-pressed="true"] svg:last-child {
+      top: 4px;
+      right: 4px;
+      width: 17px;
+      height: 17px;
+    }
+  }
+  @media (max-width: 600px) {
+    .wardrobe .btn span {
+      display: none;
+    }
+    .stage {
+      height: 310px;
+    }
+    .status,
+    .fullscreen {
+      top: 11px;
+    }
+    .status {
+      left: 11px;
+      font-size: 20px;
+    }
+    .fullscreen {
+      right: 11px;
+    }
+    .bubble {
+      font-size: 22px;
+    }
+    .rock {
+      width: 23px;
+      height: 14px;
+      left: 12%;
+    }
+    .controls {
+      gap: 6px;
+      padding-inline: 8px;
+    }
+  }
+  @media (max-width: 390px) {
+    h1 {
+      font-size: 32px;
+    }
+    h1 canvas {
+      width: 32px;
+    }
+    .square {
+      width: 32px;
+    }
+  }
+  .actor {
+    clip-path: inset(0 6%);
+  }
+  .actor > canvas,
+  .actor > div {
+    position: absolute;
+    inset: 0;
+  }
+  .actor:has([data-loaded]) > canvas {
+    visibility: hidden;
+  }
+  .actor:not([style]) {
+    width: 192px;
+    height: 192px;
+    bottom: 11%;
+    top: auto;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .bubble:not([style]) {
+    left: 50%;
+    top: 32%;
+  }
+  .actor:not(:has([data-loaded])) {
+    background: url(/classic.png) center/contain no-repeat;
+    image-rendering: pixelated;
+  }
+  .actor:has(canvas[data-ready]) {
+    background: none;
+  }
+  .float-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 52;
+  }
+  .float-layer .actor {
+    pointer-events: auto;
+  }
+  .float-layer .status {
+    display: none;
+  }
+  .float-layer.covered {
+    opacity: 0.18;
+  }
+  .float-layer.covered .actor {
+    pointer-events: none;
+  }
+}

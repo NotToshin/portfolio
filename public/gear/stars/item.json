@@ -1,0 +1,38 @@
+{
+  "id": "stars",
+  "name": "Sparkles",
+  "category": "effects",
+  "order": 50,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "gold",
+      "hex": "#ffc440",
+      "right": "gold.png",
+      "thumbnail": "gold-thumb.png"
+    },
+    {
+      "name": "pink",
+      "hex": "#ef91b1",
+      "right": "pink.png",
+      "thumbnail": "pink-thumb.png"
+    }
+  ]
+}

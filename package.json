@@ -1,0 +1,41 @@
+{
+  "name": "toshin-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "npm run validate && tsx scripts/test.ts",
+    "dev": "next dev --webpack",
+    "build": "npm run validate && next build --webpack",
+    "start": "next start",
+    "validate": "tsx scripts/validate.ts",
+    "browser": "node scripts/browser.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jersey-10": "^5.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "phaser": "^3.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

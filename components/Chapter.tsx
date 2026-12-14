@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+export default function Chapter({
+  label,
+  title,
+  children,
+  next,
+}: {
+  label: string;
+  title: string;
+  children: React.ReactNode;
+  next: [string, string];
+}) {
+  return (
+    <main className="wrap inner">
+      <div className="mono kicker">{label}</div>
+      <h1 className="title">{title}</h1>
+      {children}
+      <footer className="trail">
+        <Link href="/">Back home</Link>
+        <Link href={next[0]}>
+          {next[1]} <ArrowRight size={18} />
+        </Link>
+      </footer>
+    </main>
+  );
+}

@@ -1,0 +1,44 @@
+{
+  "id": "tee",
+  "name": "Classic Tee",
+  "category": "tops",
+  "order": 20,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "green",
+      "hex": "#62ba88",
+      "right": "green.png",
+      "thumbnail": "green-thumb.png"
+    },
+    {
+      "name": "gold",
+      "hex": "#ffc440",
+      "right": "gold.png",
+      "thumbnail": "gold-thumb.png"
+    },
+    {
+      "name": "purple",
+      "hex": "#a68cf7",
+      "right": "purple.png",
+      "thumbnail": "purple-thumb.png"
+    }
+  ]
+}

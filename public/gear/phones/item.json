@@ -1,0 +1,32 @@
+{
+  "id": "phones",
+  "name": "Headphones",
+  "category": "headwear",
+  "order": 31,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "hex": "#272433",
+      "right": "black.png",
+      "thumbnail": "black-thumb.png"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "hair",
+  "name": "Swept",
+  "category": "hair",
+  "order": 32,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "hex": "#272433",
+      "right": "black.png",
+      "thumbnail": "black-thumb.png"
+    },
+    {
+      "name": "brown",
+      "hex": "#aa6c46",
+      "right": "brown.png",
+      "thumbnail": "brown-thumb.png"
+    }
+  ]
+}

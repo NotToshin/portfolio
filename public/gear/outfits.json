@@ -1,0 +1,10 @@
+{
+"defaults":{"body":"body","hair":"hair","face":"face","tops":"shirt","bottoms":"pants","footwear":"shoes"},
+"presets":[
+{"name":"Classic","items":{"accessories":"glasses","headwear":"phones"}},
+{"name":"Cozy","items":{"tops":"hood","bottoms":"pants:black","accessories":"glasses","held":"cup"}},
+{"name":"Explorer","items":{"tops":"tee:gold","headwear":"cap:green","accessories":"bag","bottoms":"shorts","footwear":"shoes:black"}},
+{"name":"Street","items":{"tops":"tee:purple","outerwear":"coat:black","accessories":"glasses","footwear":"shoes:red"}},
+{"name":"Sunny","items":{"tops":"stripe","bottoms":"shorts:navy","headwear":"cap","accessories":"glasses"}},
+{"name":"Starlight","items":{"tops":"shirt:pink","bottoms":"pants:brown","effects":"stars","accessories":"glasses:brown"}}
+]}
