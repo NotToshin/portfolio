@@ -995,3 +995,29 @@ button {
 #content:has(.inner p:hover, .hello p:hover) ~ .pointer {
   opacity: 0;
 }
+
+/* Both panels travel the same distance underneath the persistent header. */
+.slide-window {
+  position: fixed;
+  inset: var(--nav) 0 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: clip;
+}
+.departing {
+  background: var(--bg);
+  position: absolute;
+  inset: auto 0 0;
+}
+.departing *,
+.departing .glyph {
+  animation: none !important;
+}
+#content.arriving {
+  pointer-events: none;
+  overflow: clip;
+  animation: none;
+}
+html:has(.slide-window) {
+  overflow-y: hidden;
+}

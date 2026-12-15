@@ -1,4 +1,5 @@
 "use client";
+import useWorkSlide from "./useWorkSlide";
 import PageMotion from "./PageMotion";
 import Launch from "./Launch";
 import Link from "next/link";
@@ -32,6 +33,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     brand = useRef<HTMLImageElement>(null),
     menu = useRef<HTMLButtonElement>(null);
   const manual = useRef<boolean | null>(null);
+  useWorkSlide(path, open);
   function apply(value: boolean) {
     document.documentElement.dataset.theme = value ? "night" : "day";
     setNight(value);

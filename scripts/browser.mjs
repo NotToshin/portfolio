@@ -109,6 +109,7 @@ try {
 }
 await import("./launch.mjs");
 await import("./flight.mjs");
+await import("./work-slide.mjs");
 await import("./reveal.mjs");
 await import("./pages.mjs");
 await import("./game.mjs");
