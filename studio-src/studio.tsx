@@ -156,6 +156,7 @@ function Studio() {
     setLocal(drafts());
   }
   const p = edit?.p;
+  const photos = p?.photos ?? [];
   const existing = edit && data.find((item) => item.slug === edit.original);
   const custom = !!existing && special(existing.slug);
   function plan(action: "post" | "remove" | "first") {
@@ -252,7 +253,7 @@ function Studio() {
         .includes(query.toLowerCase()),
   );
   const fields = (
-    key: keyof Project,
+    key: Exclude<keyof Project, "photos">,
     label: string,
     placeholder: string,
     max = 80,
@@ -293,6 +294,11 @@ function Studio() {
             <img src="/people/head.png" alt="" />
             Toshin <span>/</span> Studio
           </a>
+          <form action="/studio" method="post">
+            <button className="plain" name="logout" value="yes">
+              Sign out
+            </button>
+          </form>
           <a className="external" href="/work" target="_blank" rel="noopener">
             View portfolio <ArrowUpRight />
           </a>
@@ -465,6 +471,109 @@ function Studio() {
                       4,
                     )}
                     {fields("url", "Live website", "https://example.com", 500)}
+                    <hr />
+                    <small>Photo tour · Optional</small>
+                    <p>
+                      Add screenshots in the order you want visitors to see
+                      them. Pixel Toshin walks between the steps.
+                    </p>
+                    {photos.map((photo, i) => {
+                      const patch = (fields: Partial<typeof photo>) =>
+                        update({
+                          photos: photos.map((f, j) =>
+                            j === i ? { ...f, ...fields } : f,
+                          ),
+                        });
+                      const move = (by: number) => {
+                        const order = photos.slice();
+                        order.splice(i, 1);
+                        order.splice(i + by, 0, photo);
+                        update({ photos: order });
+                      };
+                      return (
+                        <div key={i} className="photo">
+                          <img
+                            alt={photo.alt}
+                            src={
+                              photo.image.startsWith("data:")
+                                ? photo.image
+                                : "/projects/" + photo.image
+                            }
+                          />
+                          <label>
+                            Step {i + 1} label
+                            <input
+                              maxLength={32}
+                              value={photo.label}
+                              onChange={(e) => patch({ label: e.target.value })}
+                            />
+                          </label>
+                          <label>
+                            Photo {i + 1} description
+                            <input
+                              maxLength={180}
+                              value={photo.alt}
+                              onChange={(e) => patch({ alt: e.target.value })}
+                            />
+                          </label>
+                          <div className="actions">
+                            <button disabled={!i} onClick={() => move(-1)}>
+                              Earlier
+                            </button>
+                            <button
+                              disabled={i === photos.length - 1}
+                              onClick={() => move(1)}
+                            >
+                              Later
+                            </button>
+                            <button
+                              className="danger"
+                              onClick={() =>
+                                update({
+                                  photos: photos.filter((_, j) => j !== i),
+                                })
+                              }
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    <label className="upload">
+                      <ImagePlus />
+                      Add photos
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/jpeg,image/webp,image/png"
+                        onChange={async (e) => {
+                          const files = Array.from(e.currentTarget.files ?? []);
+                          e.currentTarget.value = "";
+                          if (!files.length) return;
+                          setBusy(true);
+                          try {
+                            const next = photos.slice();
+                            for (const f of files)
+                              next.push({
+                                image: await cover(f),
+                                alt: "",
+                                label: f.name
+                                  .replace(/\.[^.]+$/, "")
+                                  .replace(/[-_]/g, " ")
+                                  .slice(0, 32),
+                              });
+                            update({ photos: next });
+                          } catch {
+                            setError(
+                              "Choose a valid JPG, PNG or WebP up to 12 MB per photo.",
+                            );
+                          } finally {
+                            setBusy(false);
+                          }
+                        }}
+                      />
+                    </label>
                   </>
                 )}
                 <hr />
@@ -641,7 +750,11 @@ function Studio() {
                 )}
               </button>
             </form>
-            {!change.after.some((item) => item.image.startsWith("data:")) && (
+            {!change.after.some(
+              (item) =>
+                item.image.startsWith("data:") ||
+                item.photos?.some((f) => f.image.startsWith("data:")),
+            ) && (
               <details>
                 <summary>Publish manually with GitHub</summary>
                 <p>

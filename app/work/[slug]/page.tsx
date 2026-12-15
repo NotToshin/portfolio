@@ -1,3 +1,4 @@
+import PhotoTour from "../PhotoTour";
 import ProjectArt from "../ProjectArt";
 import MaskedBlurParagraph from "../../../components/MaskedBlurParagraph";
 import { notFound } from "next/navigation";
@@ -20,7 +21,7 @@ export default async function Project(props: Props) {
   const p = await findSite(props);
   return (
     <Chapter label={p.category} title={p.name} next={["/work", "All work"]}>
-      <div className="split">
+      <div className={p.photos?.length ? "" : "split"}>
         <div>
           <MaskedBlurParagraph
             className="bodycopy whitespace-pre-line break-words"
@@ -38,8 +39,9 @@ export default async function Project(props: Props) {
             </a>
           )}
         </div>
-        <ProjectArt project={p} />
+        {!p.photos?.length && <ProjectArt project={p} />}
       </div>
+      {!!p.photos?.length && <PhotoTour project={p} />}
       {(p.role || p.year || p.stack || p.outcome) && (
         <dl className="mt-12">
           {[
@@ -63,14 +65,6 @@ export default async function Project(props: Props) {
               ),
           )}
         </dl>
-      )}
-      {p.slug === "pacific-academy" && (
-        <img
-          className="case-image mt-14 rounded-xl mx-auto"
-          loading="lazy"
-          alt="Redesigned Pacific Academy homepage"
-          src="/projects/academy-after.png"
-        />
       )}
     </Chapter>
   );

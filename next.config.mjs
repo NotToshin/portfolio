@@ -2,9 +2,7 @@ export default {
   devIndicators: false,
   poweredByHeader: false,
   outputFileTracingRoot: process.cwd(),
-  async rewrites() {
-    return [{ source: "/studio", destination: "/studio-assets/index.html" }];
-  },
+  outputFileTracingIncludes: { "/studio": ["./studio-private/*"] },
   async headers() {
     return [
       {

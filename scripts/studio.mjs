@@ -58,7 +58,12 @@ try {
   });
   const click = (name) => p.getByRole("button", { name, exact: true }).click();
   const fill = (key, text) => p.getByLabel(key).fill(text);
+  const [email, pass] = fs.readFileSync(0, "utf8").split(/\r?\n/);
   await p.goto("/studio");
+  assert.equal((await p.request.get("/studio?asset=client")).status(), 401);
+  await fill("Email", email);
+  await fill("Password", pass);
+  await click("Sign in");
   await p.getByText("Pacific Academy", { exact: true }).first().waitFor();
   await p.screenshot({ path: "/tmp/studio.png", fullPage: true });
   await click("New project");
@@ -69,9 +74,17 @@ try {
   await click("Publish");
   await p.getByRole("alert").waitFor();
   await fill("Live website", "https://example.com");
-  await p.locator("input[type=file]").setInputFiles("public/people/head.png");
+  await p
+    .locator("input[type=file]:not([multiple])")
+    .setInputFiles("public/people/head.png");
   await p.getByLabel("Image description").waitFor();
   await fill("Image description", "Pixel portrait");
+  await p
+    .locator("input[multiple]")
+    .setInputFiles(["public/people/wink.png", "public/people/happy.png"]);
+  await fill("Photo 1 description", "First image");
+  await fill("Photo 2 description", "Second image");
+  await p.getByRole("button", { name: "Earlier" }).last().click();
   await p.reload();
   await p.getByText("Test project", { exact: true }).first().click();
   assert.equal(
@@ -99,6 +112,11 @@ try {
   await p.getByText(/Saved to GitHub/).waitFor();
   assert.equal(live[0].image, "test-project-abcdefabcdef.webp");
   assert.equal(live[0].slug, "test-project");
+  assert.deepEqual(
+    live[0].photos.map((f) => f.label),
+    ["happy", "wink"],
+  );
+  assert(live[0].photos.every((f) => f.image.endsWith(".webp")));
   if (process.env.FIXTURE_DIR) {
     fs.writeFileSync(
       process.env.FIXTURE_DIR + "/catalog.json",
@@ -124,6 +142,9 @@ try {
       "dashboard overflow " + width,
     );
   }
+  await click("Sign out");
+  await p.getByRole("button", { name: "Sign in" }).waitFor();
+  assert.equal((await p.request.get("/studio?asset=client")).status(), 401);
   assert.deepEqual(errors, []);
   console.log(
     "Draft persistence, image upload, validation, conflict detection, mocked publishing, unpublish, and responsive layouts passed.",

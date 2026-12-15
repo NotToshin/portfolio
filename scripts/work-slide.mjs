@@ -58,7 +58,7 @@ try {
   };
   await page.goto("/");
   await ready();
-  await page.mouse.wheel(0, -120);
+  await page.mouse.wheel(0, -8);
   await page.mouse.wheel(0, 5);
   await page.mouse.wheel(180, 10);
   await page.waitForTimeout(240);

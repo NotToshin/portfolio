@@ -1,0 +1,32 @@
+{
+  "id": "relay",
+  "name": "Signal runner",
+  "category": "tops",
+  "order": 20,
+  "anchor": [
+    64,
+    124
+  ],
+  "animations": [
+    "idle",
+    "walking",
+    "running",
+    "jumping",
+    "waving",
+    "blinking",
+    "sitting",
+    "sleeping",
+    "talking",
+    "falling",
+    "getting-up",
+    "dancing"
+  ],
+  "variants": [
+    {
+      "name": "original",
+      "hex": "#d84044",
+      "right": "original.png",
+      "thumbnail": "original-thumb.png"
+    }
+  ]
+}

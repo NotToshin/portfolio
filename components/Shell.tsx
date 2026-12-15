@@ -80,11 +80,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     function react(e: MouseEvent) {
       const happy = (e.target as Element).closest("[data-contact]");
       clearTimeout(reset);
+      const avatar = document.querySelector(".contact-avatar");
+      avatar?.classList.toggle("excited", !!happy);
       const change = (name: string) => {
         pointer.src = logo.src = "/people/" + name + ".png";
       };
       change(happy ? "happy" : "wink");
-      reset = window.setTimeout(() => change("head"), happy ? 640 : 200);
+      reset = window.setTimeout(
+        () => {
+          change("head");
+          avatar?.classList.remove("excited");
+        },
+        happy ? 1600 : 200,
+      );
     }
     document.addEventListener("pointermove", move);
     document.documentElement.addEventListener("pointerleave", hide);

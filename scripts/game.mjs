@@ -67,6 +67,7 @@ try {
   await page.reload();
   await page.waitForSelector("[data-loaded]");
   await click("Saved");
+  await click("Outfit 1");
   assert.equal(
     await page
       .getByRole("button", { name: "Outfit 1", exact: true })

@@ -24,15 +24,63 @@
   "variants": [
     {
       "name": "black",
-      "hex": "#272433",
+      "hex": "#342933",
       "right": "black.png",
       "thumbnail": "black-thumb.png"
     },
     {
       "name": "brown",
-      "hex": "#aa6c46",
+      "hex": "#643830",
       "right": "brown.png",
       "thumbnail": "brown-thumb.png"
+    },
+    {
+      "name": "chestnut",
+      "hex": "#a75036",
+      "right": "chestnut.png",
+      "thumbnail": "chestnut-thumb.png"
+    },
+    {
+      "name": "copper",
+      "hex": "#e46721",
+      "right": "copper.png",
+      "thumbnail": "copper-thumb.png"
+    },
+    {
+      "name": "honey",
+      "hex": "#edb650",
+      "right": "honey.png",
+      "thumbnail": "honey-thumb.png"
+    },
+    {
+      "name": "silver",
+      "hex": "#c7c5d3",
+      "right": "silver.png",
+      "thumbnail": "silver-thumb.png"
+    },
+    {
+      "name": "rose",
+      "hex": "#f371a1",
+      "right": "rose.png",
+      "thumbnail": "rose-thumb.png"
+    },
+    {
+      "name": "violet",
+      "hex": "#9063d9",
+      "right": "violet.png",
+      "thumbnail": "violet-thumb.png"
+    },
+    {
+      "name": "ocean",
+      "hex": "#397cdd",
+      "right": "ocean.png",
+      "thumbnail": "ocean-thumb.png"
+    },
+    {
+      "name": "mint",
+      "hex": "#20aa96",
+      "right": "mint.png",
+      "thumbnail": "mint-thumb.png"
     }
   ]
 }

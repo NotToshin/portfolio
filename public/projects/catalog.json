@@ -15,6 +15,13 @@
     "slug": "pacific-academy",
     "name": "Pacific Academy",
     "image": "academy.jpg",
+    "photos": [
+      {
+        "label": "Redesign",
+        "image": "academy-after.png",
+        "alt": "Redesigned Pacific Academy homepage"
+      }
+    ],
     "category": "Education · WordPress redesign",
     "url": "https://pacificacademyjp.com/",
     "copy": "Students need to find course information quickly. Staff need to keep it current. I redesigned Pacific Academy’s WordPress site around those two tasks, simplified content updates and strengthened site security."

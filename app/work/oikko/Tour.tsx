@@ -1,7 +1,7 @@
 "use client";
 import MaskedBlurParagraph from "../../../components/MaskedBlurParagraph";
 import Heading from "../../../components/Heading";
-import { useState, useEffect } from "react";
+import WalkTrack, { useWalk } from "../../../components/WalkTrack";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 const stops = [
@@ -31,19 +31,9 @@ const stops = [
   ],
 ];
 export default function Tour() {
-  const [step, setStep] = useState(0),
-    [direction, setDirection] = useState(0);
+  const controls = useWalk();
+  const { step, walk } = controls;
   const [name, copy] = stops[step];
-  function walk(i: number) {
-    if (i !== step) {
-      setDirection(Math.sign(i - step));
-      setStep(i);
-    }
-  }
-  useEffect(() => {
-    const id = setTimeout(() => setDirection(0), 680);
-    return () => clearTimeout(id);
-  }, [step]);
   return (
     <main className="wrap inner tour">
       <div className="split">
@@ -82,28 +72,11 @@ export default function Tour() {
           ))}
         </div>
       </div>
-      <nav className="track" aria-label="Walk through OIKKO">
-        <div
-          className="walker"
-          style={{ left: ((step + 0.5) * 100) / stops.length + "%" }}
-        >
-          <span
-            className={"sprite " + (direction ? "walking" : "")}
-            style={{ scale: direction < 0 ? "-1 1" : "1" }}
-          />
-        </div>
-        {stops.map(([label], i) => (
-          <button
-            key={label}
-            onClick={() => walk(i)}
-            aria-current={i === step ? "step" : undefined}
-            aria-label={label}
-          >
-            <span className="hidden sm:inline">{label}</span>
-            <span className="sm:hidden">0{i + 1}</span>
-          </button>
-        ))}
-      </nav>
+      <WalkTrack
+        {...controls}
+        title="OIKKO"
+        labels={stops.map(([label]) => label)}
+      />
       <footer className="trail">
         <Link href="/work">
           <ArrowLeft size={18} /> Work

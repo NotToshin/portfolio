@@ -11,7 +11,7 @@ Use Node.js 24 and npm. Run `npm ci` and `npm run dev`. Build with `npm run buil
 - `node scripts/city.cjs` regenerates the static skyline layers. The moving sky is in components/Sky.tsx.
 - Use /studio to update the Work catalog. Edit app/work/oikko/Tour.tsx for the custom walking tour.
 - The résumé is served unchanged from public. The download is public even with the noindex header. The contact action launches the visitor’s email app.
-- Pixel Toshin runs in /work/pixel-toshin. Open Settings → Animation preview to inspect poses and directions. The wardrobe and settings persist in localStorage.
+- Pixel Toshin runs in /work/pixel-toshin. Open Settings → Animation preview to inspect poses and directions. Saved favorites and settings persist in localStorage. The active look lives in the root layout until a reload picks another preset. Run node scripts/looks.mjs to rebuild the themed sprite sheets.
 - Production uses Vercel’s GitHub integration on main.
 
 ## Adding gear
@@ -54,4 +54,4 @@ PageMotion scopes GSAP ScrollTrigger to the current route. The artwork drifts on
 
 Keep career data in app/career.ts so the résumé and experience views stay in sync. The original download is separate.
 
-The browser suite includes scripts/pages.mjs for page transitions, scroll entrances and motion preferences. Run scripts/studio.mjs separately to test the publishing flow with mocked writes.
+The browser suite includes scripts/pages.mjs for page transitions, scroll entrances and motion preferences. Run scripts/portfolio-flow.mjs to check gestures and session looks. Run scripts/studio.mjs separately with sign-in details as described in the Studio instructions to test the publishing flow with mocked writes.

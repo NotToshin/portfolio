@@ -60,7 +60,7 @@
   }
   .helmet,
   .shell-piece {
-    background: url("/classic.png") center/100% no-repeat;
+    background: var(--toshin-sheet, url("/people/poses.png")) 0 0/600% 1200% no-repeat;
     image-rendering: pixelated;
   }
   /* Both layers share the original 128px sprite. The collar starts at row 69. */
@@ -212,7 +212,7 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-launch="fly"] .rooftop,
   [data-launch="dock"] .rooftop {
-    background: url("/classic.png") center/100% no-repeat;
+    background: var(--toshin-sheet, url("/people/poses.png")) 0 0/600% 1200% no-repeat;
     image-rendering: pixelated;
     clip-path: inset(53.90625% 0 0 0);
   }

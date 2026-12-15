@@ -374,7 +374,7 @@ button {
   width: 100%;
   aspect-ratio: 1;
   display: block;
-  background: url("/people/poses.png") 0 0/600% 1200%;
+  background: var(--toshin-sheet, url("/people/poses.png")) 0 0/600% 1200%;
   animation: pose 1.8s steps(6) infinite;
 }
 @keyframes pose {
@@ -1025,4 +1025,82 @@ button {
 }
 html:has(.slide-window) {
   overflow-y: hidden;
+}
+html {
+  overscroll-behavior-y: none;
+}
+.studio .colors {
+  flex-wrap: wrap;
+}
+.walk-rail {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.walk-rail .track button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-inline: 4px;
+}
+.walk-rail .walker {
+  max-width: var(--stop-width);
+}
+.photo-tour {
+  margin-top: 3rem;
+}
+.photo-tour .art-panel {
+  background: color-mix(in srgb, var(--edge) 48%, var(--bg));
+  aspect-ratio: 16/9;
+}
+.photo-tour .art-panel img {
+  position: absolute;
+  inset: 5%;
+  height: 90%;
+  animation: enter 0.3s ease-out;
+}
+.photo-tour .track {
+  margin-top: clamp(96px, 10vw, 155px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .walker {
+    transition: none;
+  }
+}
+.contact-avatar {
+  width: 154px;
+  aspect-ratio: 1;
+  position: relative;
+  transition: scale 0.24s;
+}
+.contact-avatar > * {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.14s;
+}
+.contact-avatar :is(.smile, svg) {
+  opacity: 0;
+}
+body:has([data-contact]:is(:hover, :focus-visible)) .contact-avatar,
+.contact-avatar.excited {
+  scale: 1.08;
+}
+body:has([data-contact]:is(:hover, :focus-visible)) .contact-avatar .neutral,
+.contact-avatar.excited .neutral {
+  opacity: 0;
+}
+body:has([data-contact]:is(:hover, :focus-visible)) .contact-avatar .smile,
+.contact-avatar.excited :is(.smile, svg) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-avatar.excited use {
+    animation: shine 0.45s ease-in-out alternate 4;
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+  @keyframes shine {
+    to {
+      transform: scale(1.25) rotate(22deg);
+      filter: drop-shadow(0 0 2px #ffc43b);
+    }
+  }
 }

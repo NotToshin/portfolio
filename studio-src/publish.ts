@@ -3,6 +3,7 @@ export type Project = {
   name: string;
   category: string;
   image: string;
+  photos?: { image: string; label: string; alt: string }[];
   alt?: string;
   copy?: string;
   year?: string;
@@ -37,6 +38,12 @@ export function validate(p: Project) {
       return "Enter a complete HTTPS link without credentials.";
     }
   }
+  if (
+    p.photos?.some(
+      (photo) => !photo.image || !photo.label.trim() || !photo.alt.trim(),
+    )
+  )
+    return "Add a label and description to each photo.";
   if (p.image.startsWith("data:") && !p.alt?.trim())
     return "Describe your cover for screen readers.";
 }
@@ -99,20 +106,24 @@ export async function publish(
     );
   const tree = [];
   const projects = structuredClone(after);
-  for (const project of projects) {
-    if (!project.image.startsWith("data:")) continue;
-    const [mime, content] = project.image.split(",");
-    const extension = mime === "data:image/webp;base64" ? "webp" : "png";
-    const blob = await request("git/blobs", { encoding: "base64", content });
-    project.image =
-      project.slug + "-" + blob.sha.slice(0, 12) + "." + extension;
-    tree.push({
-      path: "public/projects/" + project.image,
-      mode: "100644",
-      type: "blob",
-      sha: blob.sha,
-    });
-  }
+  const uploaded = new Set<string>();
+  for (const owner of projects)
+    for (const project of [owner, ...(owner.photos ?? [])]) {
+      if (!project.image.startsWith("data:")) continue;
+      const [mime, content] = project.image.split(",");
+      const extension = mime === "data:image/webp;base64" ? "webp" : "png";
+      const blob = await request("git/blobs", { encoding: "base64", content });
+      project.image =
+        owner.slug + "-" + blob.sha.slice(0, 12) + "." + extension;
+      if (uploaded.has(project.image)) continue;
+      uploaded.add(project.image);
+      tree.push({
+        path: "public/projects/" + project.image,
+        mode: "100644",
+        type: "blob",
+        sha: blob.sha,
+      });
+    }
   tree.push({
     path,
     mode: "100644",

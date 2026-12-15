@@ -1,5 +1,7 @@
 "use client";
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useWardrobe } from "./Wardrobe";
+
+import { useState, useEffect, useRef } from "react";
 import {
   Volume2,
   VolumeX,
@@ -16,12 +18,10 @@ import {
   Trash2,
 } from "lucide-react";
 import {
-  Item,
   Outfit,
   Preset,
   State,
   Category,
-  registry,
   pick,
   path,
   states,
@@ -69,19 +69,10 @@ function Switch({ on }: { on: boolean }) {
     </span>
   );
 }
-export default function Studio({
-  items,
-  defaults,
-  presets,
-}: {
-  items: Item[];
-  defaults: Outfit;
-  presets: Preset[];
-}) {
-  const catalog = useMemo(() => registry(items, defaults), [items, defaults]);
+export default function Studio() {
+  const { items, defaults, presets, outfit, set, catalog } = useWardrobe();
   const [motion] = useState(() => new Motion());
-  const [outfit, set] = useState<Outfit>(presets[0].items),
-    [saved, save] = useState<Preset[]>([]);
+  const [saved, save] = useState<Preset[]>([]);
   const [settings, configure] = useState(initial),
     [ready, loaded] = useState(false);
   const [tab, select] = useState<Tab>("outfits"),
@@ -98,7 +89,6 @@ export default function Studio({
     try {
       const data = JSON.parse(localStorage.getItem("toshin-v1") || "null");
       if (data) {
-        set(data.outfit);
         save(data.saved);
         configure({ ...initial, ...data.settings });
       } else
@@ -121,12 +111,9 @@ export default function Studio({
   useEffect(() => {
     if (ready)
       try {
-        localStorage.setItem(
-          "toshin-v1",
-          JSON.stringify({ outfit, saved, settings }),
-        );
+        localStorage.setItem("toshin-v1", JSON.stringify({ saved, settings }));
       } catch {}
-  }, [ready, outfit, saved, settings]);
+  }, [ready, saved, settings]);
   useEffect(() => {
     if (modal) dialog.current?.showModal();
     else dialog.current?.close();
@@ -179,7 +166,7 @@ export default function Studio({
     >
       <header className="flex items-center justify-between">
         <h1 className="flex items-center">
-          <Preview head catalog={catalog} outfit={presets[0].items} />
+          <Preview head catalog={catalog} outfit={outfit} />
           Pixel Toshin
         </h1>
         <div className="flex gap-3">
@@ -310,6 +297,10 @@ export default function Studio({
             </button>
           </div>
         </div>
+        <p className="mt-3 text-sm">
+          Your look follows you across the site until you refresh. Save
+          favorites to wear them again.
+        </p>
         <nav>
           {(Object.keys(tabs) as Tab[]).map((k) => (
             <button key={k} aria-pressed={tab === k} onClick={() => select(k)}>
@@ -380,7 +371,15 @@ export default function Studio({
                   className="card"
                   key={i.id}
                   aria-pressed={i === chosen?.item}
-                  onClick={() => set(catalog.equip(outfit, i.id))}
+                  onClick={() =>
+                    set(
+                      catalog.equip(
+                        outfit,
+                        i.id +
+                          (tab === "hair" && chosen ? ":" + chosen.v.name : ""),
+                      ),
+                    )
+                  }
                 >
                   <img
                     loading="lazy"

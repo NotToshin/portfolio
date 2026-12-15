@@ -6,7 +6,11 @@ export default function ContactButton() {
       data-contact
       className="pill"
       onClick={() => {
-        window.location.href = ["mailto:contact.toshin", "gmail.com"].join("@");
+        window.open(
+          ["mailto:contact.toshin", "gmail.com"].join("@"),
+          "_blank",
+          "noopener,noreferrer",
+        );
       }}
     >
       Contact Toshin <ArrowUpRight size={18} />

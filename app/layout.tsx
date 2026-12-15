@@ -1,3 +1,5 @@
+import { WardrobeProvider } from "../components/Wardrobe";
+import fs from "node:fs";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./site.css";
@@ -22,13 +24,22 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  },5500);
 }`;
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const root = process.cwd() + "/public/gear/";
+  const read = (file: string) =>
+    JSON.parse(fs.readFileSync(root + file, "utf8"));
+  const items = fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter((f) => f.isDirectory())
+    .map((f) => read(f.name + "/item.json"));
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Shell>{children}</Shell>
+        <WardrobeProvider gear={{ items, ...read("outfits.json") }}>
+          <Shell>{children}</Shell>
+        </WardrobeProvider>
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ export type Project = {
   name: string;
   category: string;
   image: string;
+  photos?: { image: string; label: string; alt: string }[];
   alt?: string;
   url?: string;
   copy?: string;
@@ -23,6 +24,12 @@ for (const p of projects) {
   if (
     !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug) ||
     slugs.has(p.slug) ||
+    p.photos?.some(
+      (photo) =>
+        !photo.label.trim() ||
+        !photo.alt.trim() ||
+        !/^[\w-]+\.(webp|jpg|png)$/i.test(photo.image),
+    ) ||
     !p.name.trim() ||
     !p.category.trim() ||
     (p.image && !/^[\w-]+\.(webp|jpg|png)$/i.test(p.image)) ||

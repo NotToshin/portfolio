@@ -1,10 +1,135 @@
 {
-"defaults":{"body":"body","hair":"hair","face":"face","tops":"shirt","bottoms":"pants","footwear":"shoes"},
-"presets":[
-{"name":"Classic","items":{"accessories":"glasses","headwear":"phones"}},
-{"name":"Cozy","items":{"tops":"hood","bottoms":"pants:black","accessories":"glasses","held":"cup"}},
-{"name":"Explorer","items":{"tops":"tee:gold","headwear":"cap:green","accessories":"bag","bottoms":"shorts","footwear":"shoes:black"}},
-{"name":"Street","items":{"tops":"tee:purple","outerwear":"coat:black","accessories":"glasses","footwear":"shoes:red"}},
-{"name":"Sunny","items":{"tops":"stripe","bottoms":"shorts:navy","headwear":"cap","accessories":"glasses"}},
-{"name":"Starlight","items":{"tops":"shirt:pink","bottoms":"pants:brown","effects":"stars","accessories":"glasses:brown"}}
-]}
+  "defaults": {
+    "body": "body",
+    "hair": "hair",
+    "face": "face",
+    "tops": "shirt",
+    "bottoms": "pants",
+    "footwear": "shoes"
+  },
+  "presets": [
+    {
+      "name": "Classic",
+      "items": {
+        "accessories": "glasses",
+        "headwear": "phones"
+      }
+    },
+    {
+      "name": "Cozy",
+      "items": {
+        "tops": "hood",
+        "bottoms": "pants:black",
+        "accessories": "glasses",
+        "held": "cup"
+      }
+    },
+    {
+      "name": "Explorer",
+      "items": {
+        "tops": "tee:gold",
+        "headwear": "cap:green",
+        "accessories": "bag",
+        "bottoms": "shorts",
+        "footwear": "shoes:black"
+      }
+    },
+    {
+      "name": "Street",
+      "items": {
+        "tops": "tee:purple",
+        "outerwear": "coat:black",
+        "accessories": "glasses",
+        "footwear": "shoes:red"
+      }
+    },
+    {
+      "name": "Sunny",
+      "items": {
+        "tops": "stripe",
+        "bottoms": "shorts:navy",
+        "headwear": "cap",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Starlight",
+      "items": {
+        "tops": "shirt:pink",
+        "bottoms": "pants:brown",
+        "effects": "stars",
+        "accessories": "glasses:brown"
+      }
+    },
+    {
+      "name": "Midnight suit",
+      "items": {
+        "tops": "tailored",
+        "hair": "flow",
+        "bottoms": "pants:black",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Signal runner",
+      "items": {
+        "tops": "relay",
+        "hair": "spikes",
+        "bottoms": "pants:navy",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Night watch",
+      "items": {
+        "tops": "dusk",
+        "hair": "quiff:silver",
+        "bottoms": "pants:black",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Card trick",
+      "items": {
+        "tops": "carnival",
+        "hair": "curls:mint",
+        "bottoms": "pants:black",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Tile maker",
+      "items": {
+        "tops": "terrain",
+        "hair": "crop:brown",
+        "bottoms": "pants:navy",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Sun forge",
+      "items": {
+        "tops": "solar",
+        "hair": "side:copper",
+        "bottoms": "pants:black",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    },
+    {
+      "name": "Ink wanderer",
+      "items": {
+        "tops": "mist",
+        "hair": "knot",
+        "bottoms": "pants:black",
+        "footwear": "shoes:black",
+        "accessories": "glasses"
+      }
+    }
+  ]
+}
