@@ -28,7 +28,7 @@ try {
     const frames = await page.evaluate(() => {
       const panels = [
         document.querySelector(".departing"),
-        document.querySelector(".arriving main"),
+        document.querySelector(".arriving"),
       ];
       return panels.map((panel) =>
         panel
@@ -87,6 +87,50 @@ try {
     });
   }
   await transition("swipe");
+  const advance = async (target, click = false) => {
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(350);
+    if (click) await page.locator(".trail a[data-next-page]").click();
+    else await page.mouse.wheel(0, 150);
+    await page.waitForURL((url) => url.pathname === target);
+    await page.waitForSelector(".slide-window");
+    await page.waitForSelector(".slide-window", { state: "detached" });
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    console.log("Advanced to", target);
+  };
+  await advance("/work");
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(250);
+  assert.equal(new URL(page.url()).pathname, "/work");
+  assert(await page.evaluate(() => scrollY > 0));
+  await advance("/about");
+  await advance("/experience", true);
+  await advance("/resume");
+  await advance("/contact");
+  await advance("/");
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const [from, to] of [
+    ["/skills", "/resume"],
+    ["/work/oikko", "/work"],
+    ["/work/pacific-academy", "/work"],
+    ["/work/pixel-toshin", "/work"],
+  ]) {
+    await page.goto(from);
+    await page.mouse.move(50, 300);
+    await page.waitForSelector(".launch", { state: "hidden" });
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".brand img")?.complete &&
+        document.fonts.status === "loaded",
+    );
+    await page.waitForFunction(() => !document.documentElement.dataset.launch);
+    console.log("Starting from", from);
+    await advance(to);
+  }
+  await page.goto("/");
+  await ready();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator(".intro a").click();
   await page.waitForURL("**/work");

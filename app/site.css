@@ -77,7 +77,11 @@ button {
 }
 .topbar {
   height: var(--nav);
-  position: relative;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  width: 100%;
+  padding-inline: max(var(--pad), (100% - 1340px) / 2);
   z-index: 14;
 }
 .brand {
@@ -1007,7 +1011,8 @@ button {
 .departing {
   background: var(--bg);
   position: absolute;
-  inset: auto 0 0;
+  inset-inline: 0;
+  animation: none;
 }
 .departing *,
 .departing .glyph {

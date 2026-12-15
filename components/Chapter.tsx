@@ -21,7 +21,7 @@ export default function Chapter({
       {children}
       <footer className="trail">
         <Link href="/">Back home</Link>
-        <Link href={next[0]}>
+        <Link data-next-page href={next[0]}>
           {next[1]} <ArrowRight size={18} />
         </Link>
       </footer>

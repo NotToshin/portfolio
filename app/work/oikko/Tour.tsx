@@ -109,7 +109,7 @@ export default function Tour() {
           <ArrowLeft size={18} /> Work
         </Link>
         {step === stops.length - 1 ? (
-          <Link href="/work/pixel-toshin">
+          <Link data-next-page href="/work/pixel-toshin">
             Pixel Toshin <ArrowRight size={18} />
           </Link>
         ) : (

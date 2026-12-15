@@ -63,7 +63,7 @@ try {
     await page.waitForSelector(".launch", { state: "hidden" });
     await page.waitForTimeout(400);
     for (let i = 0; url !== "/" && i < 4; i++) {
-      await page.mouse.wheel(0, 560);
+      await page.evaluate(() => scrollBy(0, 560));
       await page.waitForTimeout(200);
     }
     await settled();

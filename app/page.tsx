@@ -34,7 +34,7 @@ export default function Home() {
             text="Software Developer & Entrepreneur"
             delay={0.19}
           />
-          <Link className="pill" href="/work">
+          <Link data-next-page className="pill" href="/work">
             View my work <ArrowDown size={18} />
           </Link>
         </div>
