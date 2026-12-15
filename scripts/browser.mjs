@@ -108,5 +108,6 @@ try {
   await browser.close();
 }
 await import("./launch.mjs");
+await import("./flight.mjs");
 await import("./reveal.mjs");
 await import("./game.mjs");

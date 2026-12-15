@@ -17,6 +17,24 @@ export default function Launch() {
     let cancelled = false;
     let exit: number;
     const boot = performance.now();
+    // Keep the same rocket head, changing its reference frame once it exits the sky.
+    const dock = () => {
+      if (root.dataset.launch !== "fly") return;
+      const roof = document.querySelector<HTMLElement>(".rooftop");
+      const pilot = document.querySelector<HTMLElement>(".launch .pilot");
+      if (!roof || !pilot) return finish();
+      const { left, top, width } = roof.getBoundingClientRect();
+      pilot.style.setProperty("--dock-x", left + "px");
+      pilot.style.setProperty("--dock-y", top + "px");
+      pilot.style.setProperty("--dock-size", width + "px");
+      root.dataset.launch = "dock";
+      exit = window.setTimeout(finish, 660);
+    };
+    const sync = () => {
+      if (root.dataset.launch === "dock") finish();
+    };
+    window.addEventListener("resize", sync);
+    window.addEventListener("scroll", sync);
     const launch = async () => {
       await document.fonts.ready;
       if (cancelled || !root.dataset.launch) return;
@@ -24,7 +42,7 @@ export default function Launch() {
         () => {
           if (!root.dataset.launch) return;
           root.dataset.launch = "fly";
-          exit = window.setTimeout(finish, 960);
+          exit = window.setTimeout(dock, 960);
         },
         Math.max(0, 740 - (performance.now() - boot)),
       );
@@ -38,6 +56,8 @@ export default function Launch() {
     motion.addEventListener("change", finish);
     return () => {
       cancelled = true;
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("scroll", sync);
       clearTimeout(exit);
       motion.removeEventListener("change", finish);
       window.removeEventListener("keydown", key);

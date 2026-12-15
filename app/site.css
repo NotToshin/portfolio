@@ -208,7 +208,9 @@ button {
   inset: 10.6% 0 auto;
   pointer-events: none;
 }
-.intro > *:is(a, button) {
+.intro > *:is(a, button),
+.intro .glyph,
+.intro p {
   pointer-events: auto;
 }
 .clock {
@@ -237,7 +239,7 @@ button {
     animation: resolve-letter 0.68s cubic-bezier(0.19, 0.78, 0.27, 1) backwards;
   }
   .heading[data-waiting] .glyph,
-  [data-launch] .glyph {
+  [data-launch]:not([data-launch="dock"]) .glyph {
     animation-play-state: paused;
   }
 }
@@ -258,6 +260,8 @@ button {
   }
 }
 .intro p {
+  width: fit-content;
+  margin-inline: auto;
   font-size: clamp(20px, 2.09vw, 32px);
   font-weight: 400;
   color: var(--muted);
@@ -356,7 +360,7 @@ button {
 }
 .rooftop {
   position: absolute;
-  width: clamp(100px, calc(var(--art) * 0.255), 190px);
+  width: clamp(110px, calc(var(--art) * 0.31), 220px);
   aspect-ratio: 1;
   bottom: calc(var(--art) * 0.145);
   left: 50%;
@@ -509,7 +513,7 @@ button {
     font-size: 11px;
   }
   .rooftop {
-    width: calc(var(--art) * 0.285);
+    width: calc(var(--art) * 0.34);
   }
 }
 @media (max-width: 355px) {
@@ -826,4 +830,49 @@ button {
 }
 .inner .split > * {
   min-width: 0;
+}
+.rooftop[data-away] .sprite {
+  visibility: hidden;
+}
+.web-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+.web-flight svg {
+  opacity: var(--thread, 0);
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  fill: #fff;
+  filter: drop-shadow(0 1px 1px #262043aa);
+}
+.web-flight .sprite {
+  width: 128px;
+  position: absolute;
+  left: -64px;
+  top: -128px;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.web-flight[data-pose="jump"] .sprite {
+  background-position-y: 27.272727%;
+  animation-duration: 0.52s;
+}
+.web-flight[data-pose="sit"] .sprite {
+  background-position-y: 54.545455%;
+  will-change: auto;
+}
+
+.clock {
+  transition: translate 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.home:has(.rooftop[data-away="name"]) .clock {
+  translate: 0 -44px;
+}
+:root[data-theme="day"] .web-flight svg {
+  stroke: #675f89;
+  filter: drop-shadow(0 1px 1px white);
 }

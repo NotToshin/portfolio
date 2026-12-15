@@ -207,3 +207,71 @@
     }
   }
 }
+
+/* The collar stays fixed while the capsule re-enters from below the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-launch="fly"] .rooftop,
+  [data-launch="dock"] .rooftop {
+    background: url("/classic.png") center/100% no-repeat;
+    image-rendering: pixelated;
+    clip-path: inset(53.90625% 0 0 0);
+  }
+  [data-launch] .rooftop .sprite {
+    visibility: hidden;
+  }
+  [data-launch="dock"] .launch {
+    background: none;
+    pointer-events: none;
+  }
+  [data-launch="dock"]
+    .launch
+    :is(.stardust, .launch-label, .launch-skip, .shell-piece) {
+    display: none;
+  }
+  [data-launch="dock"] .pilot {
+    position: absolute;
+    left: var(--dock-x);
+    top: var(--dock-y);
+    width: var(--dock-size);
+    animation: none;
+  }
+  [data-launch="dock"] .capsule {
+    animation: attach 0.65s both;
+  }
+  [data-launch="dock"] .exhaust {
+    animation:
+      cutoff 0.36s ease-in forwards,
+      burn 0.09s steps(2) infinite alternate;
+  }
+  @keyframes attach {
+    0% {
+      transform: translateY(110svh);
+      animation-timing-function: cubic-bezier(0.12, 0.65, 0.21, 1);
+    }
+    60% {
+      transform: translateY(-12%);
+      animation-timing-function: ease-in;
+    }
+    81% {
+      transform: translateY(2%);
+      animation-timing-function: ease-out;
+    }
+    92% {
+      transform: translateY(-1%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes cutoff {
+    0%,
+    45% {
+      opacity: 1;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+      scale: 0.4 0;
+    }
+  }
+}

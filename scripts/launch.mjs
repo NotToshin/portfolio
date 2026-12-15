@@ -29,6 +29,17 @@ try {
   console.log(stats);
   assert(stats[0] < stats[1] && Number(stats[2]) > 0);
   await shot("fly");
+  await p.waitForSelector('[data-launch="dock"] .capsule');
+  const dock = await p.evaluate(() => {
+    const body = document.querySelector(".rooftop").getBoundingClientRect();
+    const pilot = document.querySelector(".pilot").getBoundingClientRect();
+    return Math.max(
+      Math.abs(body.top - pilot.top),
+      Math.abs(body.left - pilot.left),
+      Math.abs(body.width - pilot.width),
+    );
+  });
+  assert(dock < 1, "rocket capsule must align with the rooftop sprite");
   await p.waitForSelector(".launch", { state: "hidden" });
   await p.waitForTimeout(210);
   await shot("letters");
