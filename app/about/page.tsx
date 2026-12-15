@@ -27,6 +27,7 @@ export default function About() {
           />
           <MaskedBlurParagraph
             className="bodycopy"
+            delay={0.26}
             text="I build web applications with the MERN stack and WordPress. I also work with hardware and technical infrastructure."
           />
           <Link className="pill" href="/skills">

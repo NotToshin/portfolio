@@ -1,3 +1,4 @@
+import MaskedBlurParagraph from "../../components/MaskedBlurParagraph";
 import Heading from "../../components/Heading";
 import Chapter from "../../components/Chapter";
 export const metadata = { title: "Skills & training" };
@@ -27,10 +28,10 @@ export default function Skills() {
       title="Skills & training"
       next={["/resume", "Résumé"]}
     >
-      {skills.map(([name, list]) => (
+      {skills.map(([name, list], index) => (
         <div className="row" key={name}>
           <Heading>{name}</Heading>
-          <p>{list}</p>
+          <MaskedBlurParagraph text={list} delay={0.1 + index * 0.045} />
         </div>
       ))}
     </Chapter>

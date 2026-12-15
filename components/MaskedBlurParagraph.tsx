@@ -50,10 +50,14 @@ export default function MaskedBlurParagraph({
             masks.forEach(
               (mask) => ((mask as HTMLElement).style.overflow = "hidden"),
             );
+            // Long case studies should become readable as quickly as a short bio.
+            const step = Math.min(
+              staggerDelay,
+              1.2 / Math.max(1, lines.length - 1),
+            );
             lines.forEach((line, index) => {
               const style = (line as HTMLElement).style;
-              style.animationDelay =
-                delay + index * staggerDelay - elapsed + "s";
+              style.animationDelay = delay + index * step - elapsed + "s";
               style.setProperty(
                 "--reveal-blur",
                 typeof blurAmount === "number" ? blurAmount + "px" : blurAmount,

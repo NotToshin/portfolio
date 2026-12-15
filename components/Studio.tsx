@@ -172,6 +172,7 @@ export default function Studio({
   const list = items.filter((i) => i.category === tab);
   return (
     <main
+      data-reduced={settings.reduced}
       onClickCapture={(e) => {
         if (settings.sound && (e.target as Element).closest("button")) play();
       }}
@@ -397,7 +398,9 @@ export default function Studio({
           )}
         </div>
         {tab === "saved" && !saved.length && (
-          <p className="p-6 text-center">Save an outfit to see it here.</p>
+          <p className="empty p-6 text-center">
+            Save an outfit to see it here.
+          </p>
         )}
       </section>
       <dialog ref={dialog} className="panel" onCancel={() => open("")}>

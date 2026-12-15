@@ -1,4 +1,5 @@
 "use client";
+import MaskedBlurParagraph from "../components/MaskedBlurParagraph";
 import Heading from "../components/Heading";
 import { useContext } from "react";
 import Link from "next/link";
@@ -29,7 +30,10 @@ export default function Home() {
             Dhaka, BD <span>{time || "--:--"}</span>
           </button>
           <Heading as="h1">{"Toshin\nB. Azad"}</Heading>
-          <p>Software Developer &amp; Entrepreneur</p>
+          <MaskedBlurParagraph
+            text="Software Developer & Entrepreneur"
+            delay={0.19}
+          />
           <Link className="pill" href="/work">
             View my work <ArrowDown size={18} />
           </Link>

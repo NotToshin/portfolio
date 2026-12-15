@@ -1,4 +1,5 @@
 "use client";
+import PageMotion from "./PageMotion";
 import Launch from "./Launch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -189,9 +190,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           onClick={() => setOpen(false)}
         />
       )}
-      <div id="content" key={path} className="route">
-        {children}
-      </div>
+      <PageMotion key={path}>{children}</PageMotion>
       <img
         ref={cursor}
         alt=""

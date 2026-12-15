@@ -56,7 +56,12 @@ try {
     assert(starts.length >= 4);
     for (const group of new Set(starts.map((a) => a.group))) {
       const lines = starts.filter((a) => a.group === group);
-      lines.forEach((a, i) => assert(Math.abs(a.delay - i * 0.12) < 0.001));
+      lines.forEach((a, i) =>
+        assert(
+          Math.abs(a.delay - (group === "I buil" ? 0.26 : 0) - i * 0.12) <
+            0.001,
+        ),
+      );
     }
     for (const anim of starts) {
       assert.equal(anim.clip, "hidden");

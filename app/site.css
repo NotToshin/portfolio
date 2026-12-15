@@ -529,7 +529,6 @@ button {
   padding: clamp(38px, 7vh, 85px) 0 32px;
 }
 .kicker,
-.job:first-of-type .mono,
 .title + .job .mono {
   color: var(--accent);
 }
@@ -628,7 +627,7 @@ button {
 .trail {
   margin-top: clamp(48px, 7vw, 110px);
   padding: 26px 0 8px;
-  border-top: 1px solid var(--edge);
+  position: relative;
   display: flex;
   justify-content: space-between;
 }
@@ -649,7 +648,7 @@ button {
   grid-template-columns: 1fr 2fr;
   align-items: center;
   padding: 32px 0;
-  border-top: 1px solid var(--edge);
+  position: relative;
 }
 .job {
   grid-template-columns: 1fr 1.8fr 1.1fr;
@@ -875,4 +874,124 @@ button {
 :root[data-theme="day"] .web-flight svg {
   stroke: #675f89;
   filter: drop-shadow(0 1px 1px white);
+}
+
+/* The resting state is the fully drawn page, including for print and no JS. */
+.row::before,
+.trail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--edge);
+  transform-origin: left;
+  transform: scaleX(var(--draw, 1));
+}
+.entries {
+  display: grid;
+  gap: 0.21em;
+}
+.row :is(p, dd),
+.project-card p {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.row p,
+.project-card p {
+  transition:
+    color 0.34s,
+    translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.entries p {
+  position: relative;
+  width: fit-content;
+}
+.entries p::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  opacity: 0;
+  scale: 0;
+  transition:
+    scale 0.32s,
+    opacity 0.24s;
+}
+:is(.trail, .row, .project-card) svg {
+  transition:
+    translate 0.32s ease,
+    color 0.3s;
+}
+:is(.row a, .project-card):is(:hover, :focus-visible) svg {
+  translate: 3px -3px;
+  color: var(--accent);
+}
+.trail > :is(:hover, :focus-visible) svg {
+  translate: 3px 0;
+}
+.trail > :first-child:is(:hover, :focus-visible) svg {
+  translate: -3px 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .row p:hover,
+  .row:focus-within p,
+  .project-card:hover p {
+    color: var(--fg);
+  }
+  .row p:hover {
+    translate: 5px 0;
+  }
+  .entries p:hover::before {
+    scale: 1;
+    opacity: 1;
+  }
+  .project-card:hover p {
+    translate: 3px 0;
+  }
+  .portrait:hover img {
+    scale: 1.045;
+  }
+}
+.tour .art-panel img[aria-hidden="true"] {
+  translate: 0 8px;
+  scale: 0.975;
+}
+.tour .art-panel img {
+  transition:
+    opacity 0.32s,
+    scale 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.track button,
+.track button::before {
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    scale 0.25s;
+}
+.track button[aria-current]::before {
+  scale: 1.16;
+}
+@media print {
+  #content :is(.row, .trail)::before {
+    transform: none;
+  }
+  #content :is(p, .art-panel, .pill, .glyph, .kicker, .mono) {
+    opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+}
+
+.pointer {
+  transition: opacity 0.16s;
+}
+#content:has(.inner p:hover, .hello p:hover) ~ .pointer {
+  opacity: 0;
 }

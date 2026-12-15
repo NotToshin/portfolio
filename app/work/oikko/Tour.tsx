@@ -1,4 +1,5 @@
 "use client";
+import MaskedBlurParagraph from "../../../components/MaskedBlurParagraph";
 import Heading from "../../../components/Heading";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -54,7 +55,11 @@ export default function Tour() {
             <Heading as="h1" className="title">
               {step ? name : "OIKKO"}
             </Heading>
-            <p className="bodycopy">{copy}</p>
+            <MaskedBlurParagraph
+              className="bodycopy"
+              text={copy}
+              delay={0.12}
+            />
           </div>
           <a
             href="https://bdoikko.com"
@@ -103,7 +108,7 @@ export default function Tour() {
         <Link href="/work">
           <ArrowLeft size={18} /> Work
         </Link>
-        {step === 5 ? (
+        {step === stops.length - 1 ? (
           <Link href="/work/pixel-toshin">
             Pixel Toshin <ArrowRight size={18} />
           </Link>

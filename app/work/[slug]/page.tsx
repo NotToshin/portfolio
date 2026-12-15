@@ -1,3 +1,5 @@
+import ProjectArt from "../ProjectArt";
+import MaskedBlurParagraph from "../../../components/MaskedBlurParagraph";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import Chapter from "../../../components/Chapter";
@@ -20,7 +22,11 @@ export default async function Project(props: Props) {
     <Chapter label={p.category} title={p.name} next={["/work", "All work"]}>
       <div className="split">
         <div>
-          <p className="bodycopy whitespace-pre-line break-words">{p.copy}</p>
+          <MaskedBlurParagraph
+            className="bodycopy whitespace-pre-line break-words"
+            text={p.copy ?? ""}
+            delay={0.16}
+          />
           {p.url && (
             <a
               className="pill"
@@ -32,25 +38,7 @@ export default async function Project(props: Props) {
             </a>
           )}
         </div>
-        <div
-          className={
-            "art-panel " +
-            (["pacific-academy", "mars-constech", "pacific-constech"].includes(
-              p.slug,
-            )
-              ? p.slug
-              : "custom-project")
-          }
-        >
-          {p.image ? (
-            <img
-              src={"/projects/" + p.image}
-              alt={p.alt || p.name + " website"}
-            />
-          ) : (
-            <span className="wordmark">{p.name}</span>
-          )}
-        </div>
+        <ProjectArt project={p} />
       </div>
       {(p.role || p.year || p.stack || p.outcome) && (
         <dl className="mt-12">
@@ -64,8 +52,12 @@ export default async function Project(props: Props) {
               value && (
                 <div className="row" key={name}>
                   <dt className="mono">{name}</dt>
-                  <dd className="bodycopy whitespace-pre-line break-words">
-                    {value}
+                  <dd>
+                    <MaskedBlurParagraph
+                      text={value}
+                      className="whitespace-pre-line break-words"
+                      delay={0.12}
+                    />
                   </dd>
                 </div>
               ),
@@ -74,7 +66,7 @@ export default async function Project(props: Props) {
       )}
       {p.slug === "pacific-academy" && (
         <img
-          className="mt-14 rounded-xl mx-auto"
+          className="case-image mt-14 rounded-xl mx-auto"
           loading="lazy"
           alt="Redesigned Pacific Academy homepage"
           src="/projects/academy-after.png"
