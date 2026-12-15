@@ -1,4 +1,4 @@
-import ScrollReveal from "../../components/ScrollReveal";
+import MaskedBlurParagraph from "../../components/MaskedBlurParagraph";
 import Heading from "../../components/Heading";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,7 +11,7 @@ export default function About() {
       title="Hello, I’m Toshin."
       next={["/experience", "Experience"]}
     >
-      <ScrollReveal>
+      <div className="split">
         <div className="art-panel portrait">
           <img
             className="pixel"
@@ -21,19 +21,19 @@ export default function About() {
         </div>
         <div>
           <Heading>From Dhaka, Bangladesh.</Heading>
-          <p className="bodycopy">
-            I started in HR and administration, moved into project management
-            and now work as Software Team Lead at DIGIWIZ.
-          </p>
-          <p className="bodycopy">
-            I build web applications with the MERN stack and WordPress. I also
-            work with hardware and technical infrastructure.
-          </p>
+          <MaskedBlurParagraph
+            className="bodycopy"
+            text="I started in HR and administration, moved into project management and now work as Software Team Lead at DIGIWIZ."
+          />
+          <MaskedBlurParagraph
+            className="bodycopy"
+            text="I build web applications with the MERN stack and WordPress. I also work with hardware and technical infrastructure."
+          />
           <Link className="pill" href="/skills">
             My skills <ArrowRight size={18} />
           </Link>
         </div>
-      </ScrollReveal>
+      </div>
     </Chapter>
   );
 }

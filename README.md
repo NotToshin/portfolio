@@ -29,3 +29,19 @@ Each transparent PNG is 768 × 1536 pixels. Six 128 × 128 frames run left to ri
 ## Project publishing
 
 Open /studio to edit the Work catalog. See [Studio instructions](studio-src/README.md) for draft storage, publication, and rebuilding the bundled assets. The live catalog is public/projects/catalog.json. The application generates project detail pages during the Next.js build.
+
+## Masked paragraph reveal
+
+```tsx
+import MaskedBlurParagraph from "./components/MaskedBlurParagraph";
+
+<MaskedBlurParagraph
+  text="Your paragraph goes here."
+  className="bodycopy"
+  delay={0}
+  staggerDelay={0.12}
+  blurAmount="8px"
+/>
+```
+
+Use plain text. Timing props are in seconds. The blur accepts a CSS length or a number in pixels. Each instance reveals once when it enters the viewport with a 50px inset, then restores native line wrapping. The About page demonstrates it. Run `node scripts/reveal.mjs` against the production server on port 3010 to test it.
